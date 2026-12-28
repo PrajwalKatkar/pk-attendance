@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" role="img" aria-label="Employee Attendance Tracking Guide 2026 Dashboard">
+  <defs>
+    <linearGradient id="bg-g1" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#070B14"/><stop offset="0.5" stop-color="#1E1B4B"/><stop offset="1" stop-color="#0B2D3E"/>
+    </linearGradient>
+    <radialGradient id="gl-1" cx="0.72" cy="0.48" r="0.48">
+      <stop stop-color="#10B981" stop-opacity="0.34"/><stop offset="1" stop-color="#10B981" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="bar-1" x1="0" y1="0" x2="0" y2="1">
+      <stop stop-color="#34D399"/><stop offset="1" stop-color="#4F46E5"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg-g1)"/>
+  <rect width="1200" height="630" fill="url(#gl-1)"/>
+  <g opacity="0.14" stroke="#818CF8" stroke-width="1">
+    <path d="M0 105h1200M0 210h1200M0 315h1200M0 420h1200M0 525h1200M150 0v630M300 0v630M450 0v630M600 0v630M750 0v630M900 0v630M1050 0v630"/>
+  </g>
+  <!-- Left Editorial Copy Block -->
+  <rect x="76" y="138" width="168" height="36" rx="18" fill="#10B981" fill-opacity="0.18" stroke="#34D399" stroke-opacity="0.5"/>
+  <text x="160" y="161" text-anchor="middle" font-family="Inter,system-ui,sans-serif" font-size="14" font-weight="700" fill="#6EE7B7" letter-spacing="0.14em">GUIDE · 2026</text>
+  <text x="76" y="254" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="56" font-weight="800" fill="#FFFFFF">Complete Guide</text>
+  <text x="76" y="320" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="52" font-weight="800" fill="#818CF8">to Attendance</text>
+  <text x="76" y="384" font-family="Plus Jakarta Sans,Inter,sans-serif" font-size="52" font-weight="800" fill="#34D399">Tracking</text>
+  <text x="76" y="446" font-family="Inter,system-ui,sans-serif" font-size="21" fill="#CBD5E1">Clock-in workflows, KPIs, payroll exports</text>
+  <text x="76" y="478" font-family="Inter,system-ui,sans-serif" font-size="21" fill="#CBD5E1">and GDPR readiness for modern teams.</text>
+  <!-- Right Glass Dashboard Visual -->
+  <rect x="650" y="108" width="474" height="414" rx="28" fill="#0F172A" fill-opacity="0.86" stroke="#475569" stroke-opacity="0.55" stroke-width="2"/>
+  <circle cx="690" cy="144" r="7" fill="#F43F5E"/><circle cx="714" cy="144" r="7" fill="#FBBF24"/><circle cx="738" cy="144" r="7" fill="#10B981"/>
+  <rect x="682" y="176" width="194" height="106" rx="18" fill="#1E293B"/>
+  <text x="706" y="210" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#94A3B8">ON-TIME RATE</text>
+  <text x="706" y="256" font-family="Plus Jakarta Sans,sans-serif" font-size="38" font-weight="800" fill="#34D399">98.4%</text>
+  <rect x="896" y="176" width="196" height="106" rx="18" fill="#1E293B"/>
+  <text x="920" y="210" font-family="Inter,sans-serif" font-size="14" font-weight="600" fill="#94A3B8">VERIFIED LOGS</text>
+  <text x="920" y="256" font-family="Plus Jakarta Sans,sans-serif" font-size="38" font-weight="800" fill="#818CF8">52.4K</text>
+  <!-- Animated-look Trend Bars -->
+  <rect x="682" y="308" width="410" height="182" rx="18" fill="#1E293B" fill-opacity="0.7"/>
+  <text x="706" y="340" font-family="Inter,sans-serif" font-size="14" font-weight="700" fill="#E2E8F0">WEEKLY ATTENDANCE PULSE</text>
+  <rect x="706" y="424" width="34" height="44" rx="8" fill="#4F46E5"/>
+  <rect x="760" y="400" width="34" height="68" rx="8" fill="#6366F1"/>
+  <rect x="814" y="382" width="34" height="86" rx="8" fill="#06B6D4"/>
+  <rect x="868" y="394" width="34" height="74" rx="8" fill="#6366F1"/>
+  <rect x="922" y="366" width="34" height="102" rx="8" fill="url(#bar-1)"/>
+  <rect x="976" y="356" width="34" height="112" rx="8" fill="url(#bar-1)"/>
+  <rect x="1030" y="372" width="34" height="96" rx="8" fill="#34D399"/>
+  <!-- Verified Floating Pill -->
+  <circle cx="650" cy="492" r="34" fill="#10B981" stroke="#070B14" stroke-width="6"/>
+  <path d="M636 492l9 9 19-20" stroke="#FFFFFF" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

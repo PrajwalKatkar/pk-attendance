@@ -1,0 +1,10 @@
+/* TEAM */
+Brand: PK Attendance
+Site: https://pk-attendance.vercel.app
+Contact: marioescape9@gmail.com
+
+/* TECHNOLOGY */
+Frontend: Semantic HTML5, Tailwind CSS, Vanilla JavaScript (ES6+)
+Backend: Node.js, Express, SQLite (sql.js / Turso LibSQL)
+Hosting: Vercel Serverless
+Compliance: GDPR, Cookie Consent, Google & Bing SEO

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 64" width="260" height="64" fill="none" role="img" aria-label="PK Attendance">
+  <defs>
+    <linearGradient id="pk-grad-dark" x1="4" y1="4" x2="60" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#4F46E5"/>
+      <stop offset="55%" stop-color="#6366F1"/>
+      <stop offset="100%" stop-color="#06B6D4"/>
+    </linearGradient>
+    <linearGradient id="pk-check-dark" x1="36" y1="36" x2="58" y2="58" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#34D399"/>
+      <stop offset="100%" stop-color="#10B981"/>
+    </linearGradient>
+  </defs>
+  <rect x="2" y="2" width="60" height="60" rx="16" fill="url(#pk-grad-dark)"/>
+  <path d="M49 20.5A20 20 0 1 0 32 52" stroke="rgba(255,255,255,0.28)" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M16 44V20h9.5c4.6 0 7.5 2.7 7.5 7s-2.9 7-7.5 7H21v10h-5Zm5-14.5h4.2c1.8 0 2.9-.9 2.9-2.5s-1.1-2.5-2.9-2.5H21v5Z" fill="#FFFFFF"/>
+  <path d="M35.5 20h4.8v10.2l7-10.2h5.7l-7.6 10.6 7.8 13.4h-5.7l-5.6-9.8-1.6 2.1V44h-4.8V20Z" fill="#FFFFFF" fill-opacity="0.95"/>
+  <circle cx="48" cy="48" r="11" fill="#0B1120"/>
+  <circle cx="48" cy="48" r="9.2" fill="url(#pk-check-dark)"/>
+  <path d="M43.8 48.2l2.8 2.8 5.6-5.8" stroke="#FFFFFF" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="76" y="34" font-family="Plus Jakarta Sans, Inter, system-ui, sans-serif" font-weight="800" font-size="24" letter-spacing="-0.03em" fill="#F8FAFC">PK <tspan fill="#818CF8">Attendance</tspan></text>
+  <text x="77" y="49" font-family="Inter, system-ui, sans-serif" font-weight="600" font-size="10.2" letter-spacing="0.16em" fill="#94A3B8">SMART TIME TRACKING</text>
+</svg>

@@ -1,0 +1,17 @@
+{
+  "name": "PK Attendance — Smart Attendance Tracker",
+  "short_name": "PK Attendance",
+  "description": "Cloud attendance tracker web app and employee time tracking software.",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#0b1120",
+  "theme_color": "#4f46e5",
+  "icons": [
+    {
+      "src": "/assets/logo-mark.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

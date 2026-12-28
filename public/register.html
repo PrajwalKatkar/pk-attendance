@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Create Account — PK Attendance Tracker</title>
+  <meta name="description" content="Sign up free for PK Attendance. Register with your Name, Email, Contact, Address, and Password to start tracking daily attendance and orders."/>
+  <meta name="keywords" content="PK Attendance register, create attendance account, employee attendance sign up"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://pk-attendance.vercel.app/register.html"/>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 dark:bg-midnight-950">
+  <header class="bg-white/85 dark:bg-midnight-950/85 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+      <a href="/"><img src="/assets/logo.svg" alt="PK Attendance" width="180" height="44" class="h-9 w-auto dark:hidden"/><img src="/assets/logo-light.svg" alt="PK Attendance" width="180" height="44" class="h-9 w-auto hidden dark:block"/></a>
+      <div class="flex items-center gap-3">
+        <button data-theme-toggle class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle theme"><span data-theme-icon></span></button>
+        <a href="/login.html" class="px-4 py-2 rounded-xl text-sm font-semibold border border-slate-300 dark:border-slate-700 hover:border-brand-500 transition">Login</a>
+      </div>
+    </nav>
+  </header>
+
+  <main class="flex-1 flex items-center justify-center p-4 sm:p-8">
+    <div class="w-full max-w-5xl grid lg:grid-cols-12 pk-card overflow-hidden shadow-2xl">
+      <div class="hidden lg:flex lg:col-span-5 bg-midnight-950 text-white p-10 flex-col justify-between relative overflow-hidden">
+        <div class="absolute inset-0 pk-hero-grid opacity-50"></div>
+        <div class="absolute -bottom-20 -right-20 w-72 h-72 bg-emerald-500/25 rounded-full blur-3xl"></div>
+        <div class="relative space-y-4">
+          <span class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 text-xs font-semibold text-emerald-300">Free Forever Starter</span>
+          <h1 class="text-3xl font-extrabold leading-tight">Join teams tracking attendance smarter</h1>
+          <p class="text-slate-300 text-sm leading-relaxed">One account unlocks your live clock-in dashboard, attendance logs, CSV exports, leave requests, and GDPR privacy controls.</p>
+        </div>
+        <ul class="relative space-y-3 text-sm text-slate-200">
+          <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">✓</span>SHA-1 encrypted password storage in SQLite</li>
+          <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">✓</span>Full GDPR export &amp; erasure controls</li>
+          <li class="flex items-center gap-2.5"><span class="w-5 h-5 rounded-full bg-emerald-500/20 text-emerald-400 flex items-center justify-center text-xs">✓</span>One-click payroll CSV exports</li>
+        </ul>
+      </div>
+
+      <div class="lg:col-span-7 p-6 sm:p-10">
+        <h2 class="text-2xl font-extrabold text-slate-900 dark:text-white">Create Your Account</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400 mt-1">All fields below are required for your PK Attendance profile.</p>
+
+        <form id="register-form" class="mt-6 space-y-4">
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="reg-name" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Full Name</label>
+              <input id="reg-name" name="name" type="text" required placeholder="e.g. Rohan Sharma" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-brand-500 outline-none"/>
+            </div>
+            <div>
+              <label for="reg-email" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Email Address</label>
+              <input id="reg-email" name="email" type="email" required placeholder="you@company.com" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-brand-500 outline-none"/>
+            </div>
+          </div>
+          <div class="grid sm:grid-cols-2 gap-4">
+            <div>
+              <label for="reg-contact" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Contact Number</label>
+              <input id="reg-contact" name="contact" type="tel" required placeholder="+91 98765 43210" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-brand-500 outline-none"/>
+            </div>
+            <div>
+              <label for="reg-dept" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Department</label>
+              <select id="reg-dept" name="department" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-brand-500 outline-none">
+                <option>Engineering</option>
+                <option>Operations</option>
+                <option>Sales</option>
+                <option>Design</option>
+                <option>HR &amp; People</option>
+                <option>General</option>
+              </select>
+            </div>
+          </div>
+          <div>
+            <label for="reg-address" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Address</label>
+            <textarea id="reg-address" name="address" rows="2" required placeholder="Street, City, State, Postal Code" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-brand-500 outline-none"></textarea>
+          </div>
+          <div>
+            <label for="reg-password" class="block text-xs font-semibold text-slate-700 dark:text-slate-300 mb-1.5">Password (min 6 chars)</label>
+            <input id="reg-password" name="password" type="password" minlength="6" required placeholder="••••••••" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm focus:ring-2 focus:ring-brand-500 outline-none"/>
+          </div>
+          <label class="flex items-start gap-2.5 text-xs text-slate-600 dark:text-slate-400">
+            <input type="checkbox" required class="mt-0.5 accent-brand-600"/>
+            <span>I agree to the <a href="/terms.html" class="text-brand-600 underline">Terms &amp; Conditions</a>, <a href="/privacy.html" class="text-brand-600 underline">Privacy Policy</a>, and GDPR data processing notice.</span>
+          </label>
+          <div id="reg-error" class="hidden p-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-xs font-medium"></div>
+          <button type="submit" id="reg-btn" class="w-full py-3 rounded-xl bg-brand-600 hover:bg-brand-700 text-white font-semibold shadow-glow transition btn-shine">Create Account</button>
+        </form>
+        <p class="mt-5 text-center text-sm text-slate-600 dark:text-slate-400">Already have an account? <a href="/login.html" class="text-brand-600 dark:text-brand-400 font-semibold hover:underline">Sign in here</a></p>
+      </div>
+    </div>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/cookies.js"></script>
+  <script>
+    document.getElementById('register-form').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const errEl = document.getElementById('reg-error');
+      const btn = document.getElementById('reg-btn');
+      errEl.classList.add('hidden');
+      btn.disabled = true;
+      btn.textContent = 'Creating Account...';
+      const f = e.target;
+      try {
+        const res = await PK.api('/api/auth/register', {
+          method: 'POST',
+          body: JSON.stringify({
+            name: f.name.value.trim(),
+            email: f.email.value.trim(),
+            contact: f.contact.value.trim(),
+            department: f.department.value,
+            address: f.address.value.trim(),
+            password: f.password.value
+          })
+        });
+        PK.setToken(res.token);
+        PK.setCachedUser(res.user);
+        PK.toast('Welcome to PK Attendance!', 'success');
+        setTimeout(() => (window.location.href = '/dashboard.html'), 450);
+      } catch (err) {
+        errEl.textContent = err.message;
+        errEl.classList.remove('hidden');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Create Account';
+      }
+    });
+  </script>
+</body>
+</html>

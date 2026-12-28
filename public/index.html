@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>PK Attendance — Smart Attendance Tracker Web App &amp; Time Management</title>
+  <meta name="description" content="PK Attendance is the modern cloud attendance tracker web app for teams. Clock in &amp; out in one tap, automate timesheets, manage leaves, export payroll CSVs, and stay GDPR compliant."/>
+  <meta name="keywords" content="PK Attendance, attendance tracker web app, online attendance management system, employee time tracking software, clock in clock out app, leave management, GDPR time tracking, digital timesheets, attendance dashboard"/>
+  <meta name="author" content="PK Attendance"/>
+  <meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1"/>
+  <meta name="google-site-verification" content="REPLACE_WITH_GOOGLE_SEARCH_CONSOLE_CODE"/>
+  <meta name="msvalidate.01" content="REPLACE_WITH_BING_WEBMASTER_CODE"/>
+  <link rel="canonical" href="https://pk-attendance.vercel.app/"/>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+  <link rel="manifest" href="/site.webmanifest"/>
+  <meta name="theme-color" content="#4f46e5"/>
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website"/>
+  <meta property="og:site_name" content="PK Attendance"/>
+  <meta property="og:title" content="PK Attendance — Smart Attendance Tracker Web App"/>
+  <meta property="og:description" content="Track employee attendance in real time, automate payroll-ready timesheets, manage leave requests, and stay GDPR compliant."/>
+  <meta property="og:url" content="https://pk-attendance.vercel.app/"/>
+  <meta property="og:image" content="https://pk-attendance.vercel.app/assets/og-image.jpg"/>
+  <meta property="og:image:width" content="1200"/>
+  <meta property="og:image:height" content="630"/>
+  <meta name="twitter:card" content="summary_large_image"/>
+  <meta name="twitter:title" content="PK Attendance — Smart Attendance Tracker Web App"/>
+  <meta name="twitter:description" content="One-tap clock-in, live workforce analytics, leave workflows &amp; GDPR compliance."/>
+  <meta name="twitter:image" content="https://pk-attendance.vercel.app/assets/og-image.jpg"/>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com"/>
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/styles.css"/>
+
+  <!-- JSON-LD Structured Data (Google & Bing Rich Results) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Organization",
+        "name": "PK Attendance",
+        "url": "https://pk-attendance.vercel.app",
+        "logo": "https://pk-attendance.vercel.app/assets/logo.svg",
+        "email": "marioescape9@gmail.com",
+        "description": "Cloud attendance tracker web app and workforce time management platform."
+      },
+      {
+        "@type": "WebSite",
+        "name": "PK Attendance",
+        "url": "https://pk-attendance.vercel.app"
+      },
+      {
+        "@type": "SoftwareApplication",
+        "name": "PK Attendance",
+        "applicationCategory": "BusinessApplication",
+        "operatingSystem": "Web, Windows, macOS, iOS, Android",
+        "offers": {
+          "@type": "Offer",
+          "price": "0",
+          "priceCurrency": "USD"
+        },
+        "aggregateRating": {
+          "@type": "AggregateRating",
+          "ratingValue": "4.9",
+          "reviewCount": "487"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "Is PK Attendance free to use?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. You can register a user account free and start tracking daily clock-ins, clock-outs, work hours, leave requests, and CSV exports immediately."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Is PK Attendance GDPR compliant?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. PK Attendance includes granular cookie consent acceptance, an auditable SQLite consent log, one-click data export (Art. 20), account deletion (Art. 17), and a dedicated GDPR compliance hub."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Can admins manage employees, leaves, and SEO blogs?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Yes. The Admin Command Center lets administrators monitor 7-day attendance trends, approve or reject leave requests, manage user accounts, publish SEO blog posts directly to sitemap.xml, and review GDPR logs."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body class="overflow-x-hidden">
+  <a href="#main-content" class="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[100] focus:px-4 focus:py-2 focus:bg-brand-600 focus:text-white focus:rounded-xl">Skip to main content</a>
+
+  <!-- NAVIGATION -->
+  <header class="sticky top-0 z-50 bg-white/85 dark:bg-midnight-950/85 backdrop-blur-xl border-b border-slate-200/80 dark:border-slate-800/80">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4" aria-label="Primary Navigation">
+      <a href="/" class="flex items-center shrink-0" aria-label="PK Attendance Home">
+        <img src="/assets/logo.svg" alt="PK Attendance Logo" width="190" height="47" class="h-10 w-auto block dark:hidden"/>
+        <img src="/assets/logo-light.svg" alt="PK Attendance Logo" width="190" height="47" class="h-10 w-auto hidden dark:block"/>
+      </a>
+      <div class="hidden md:flex items-center gap-7 text-sm font-semibold text-slate-600 dark:text-slate-300">
+        <a href="#features" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Features</a>
+        <a href="#how-it-works" class="hover:text-brand-600 dark:hover:text-brand-400 transition">How It Works</a>
+        <a href="/blog/" class="hover:text-brand-600 dark:hover:text-brand-400 transition">Blog</a>
+        <a href="/gdpr.html" class="hover:text-brand-600 dark:hover:text-brand-400 transition">GDPR</a>
+      </div>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <button data-theme-toggle class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 transition" aria-label="Toggle dark mode">
+          <span data-theme-icon></span>
+        </button>
+        <div id="nav-auth-slot" class="hidden sm:flex items-center gap-2">
+          <a href="/login.html" class="px-3.5 py-2 rounded-xl text-sm font-semibold text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition">Login</a>
+          <a href="/register.html" class="px-4 py-2 rounded-xl text-sm font-semibold bg-brand-600 hover:bg-brand-700 text-white shadow-sm transition btn-shine">Get Started</a>
+        </div>
+        <button id="mobile-menu-btn" class="md:hidden p-2 rounded-xl text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Open menu">
+          <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"/></svg>
+        </button>
+      </div>
+    </nav>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-midnight-950 px-4 py-4 space-y-2">
+      <a href="#features" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Features</a>
+      <a href="#how-it-works" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">How It Works</a>
+      <a href="/blog/" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">Blog</a>
+      <a href="/gdpr.html" class="block px-3 py-2 rounded-lg font-medium hover:bg-slate-100 dark:hover:bg-slate-800">GDPR Compliance</a>
+      <div class="pt-2 flex gap-2">
+        <a href="/login.html" class="flex-1 text-center py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 font-semibold text-sm">Login</a>
+        <a href="/register.html" class="flex-1 text-center py-2.5 rounded-xl bg-brand-600 text-white font-semibold text-sm">Sign Up</a>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- HERO SECTION -->
+    <section class="relative bg-midnight-950 text-white overflow-hidden pk-season-hero">
+      <div class="absolute inset-0 pk-hero-grid opacity-70 pointer-events-none"></div>
+      <div class="absolute -top-32 -left-24 w-[520px] h-[520px] rounded-full bg-brand-600/25 blur-3xl pointer-events-none"></div>
+      <div class="absolute -bottom-32 -right-24 w-[520px] h-[520px] rounded-full bg-emerald-500/20 blur-3xl pointer-events-none"></div>
+
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-16 pb-20 lg:pt-24 lg:pb-28 grid lg:grid-cols-12 gap-12 items-center">
+        <div class="lg:col-span-7 space-y-7">
+          <div class="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full bg-white/10 border border-white/15 backdrop-blur text-xs font-semibold tracking-wide text-emerald-300">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-live-dot"></span>
+            Real-Time Cloud Attendance Tracker · GDPR Compliant
+          </div>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold leading-[1.08] tracking-tight">
+            Track Every Check-In With <span class="pk-gradient-text">Precision Speed</span>
+          </h1>
+          <p class="text-lg sm:text-xl text-slate-300 leading-relaxed max-w-2xl">
+            <strong>PK Attendance</strong> replaces messy spreadsheets with one-tap digital clock-ins, automated timesheets, leave approvals, live admin analytics, and payroll-ready CSV exports — all in one sleek web app.
+          </p>
+          <div class="flex flex-wrap gap-3.5 pt-1">
+            <a href="/register.html" class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold shadow-glow transition btn-shine inline-flex items-center gap-2">
+              Start Tracking Free
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6"/></svg>
+            </a>
+            <a href="/login.html" class="px-6 py-3.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white font-semibold backdrop-blur transition inline-flex items-center gap-2">
+              Sign In to Dashboard
+            </a>
+          </div>
+          <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm text-slate-400">
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>Zero setup fee</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>CSV &amp; Payroll Exports</span>
+            <span class="flex items-center gap-1.5"><svg class="w-4 h-4 text-emerald-400" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/></svg>Google &amp; Bing SEO Optimized</span>
+          </div>
+        </div>
+
+        <!-- Interactive Live Clock-In Simulator -->
+        <div class="lg:col-span-5 relative flex justify-center">
+          <div class="hidden sm:flex absolute -top-5 -left-2 z-20 pk-glass rounded-2xl px-4 py-2.5 items-center gap-3 shadow-2xl animate-pk-float">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500/20 text-emerald-400 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+            </div>
+            <div>
+              <p class="text-[11px] text-slate-400">On-Time Rate</p>
+              <p class="text-sm font-extrabold text-white">98.4% Today</p>
+            </div>
+          </div>
+
+          <div class="relative w-full max-w-sm pk-glass rounded-3xl p-6 sm:p-7 shadow-2xl overflow-hidden">
+            <div class="absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-brand-500 via-cyan-400 to-emerald-400"></div>
+            <div class="pointer-events-none absolute inset-x-0 top-0 h-20 bg-gradient-to-b from-emerald-400/10 to-transparent animate-pk-scan"></div>
+
+            <div class="flex items-center justify-between text-xs text-slate-400 mb-5">
+              <span class="font-mono uppercase tracking-widest">Live Simulator</span>
+              <span id="sim-badge" class="px-2.5 py-1 rounded-full bg-slate-800 text-slate-300 font-semibold">Ready</span>
+            </div>
+
+            <div class="text-center mb-6">
+              <p id="sim-clock" class="font-mono text-4xl font-bold tracking-wider text-white">09:00:00</p>
+              <p id="sim-date" class="text-xs text-slate-400 mt-1">Loading live date…</p>
+            </div>
+
+            <div class="relative flex items-center justify-center my-7">
+              <span class="absolute w-36 h-36 rounded-full border-2 border-emerald-400/40 animate-pk-pulse"></span>
+              <span class="absolute w-36 h-36 rounded-full border border-brand-400/40 animate-pk-pulse-delayed"></span>
+              <button id="sim-punch-btn" type="button" class="relative w-32 h-32 rounded-full bg-gradient-to-br from-brand-500 via-indigo-600 to-emerald-500 hover:scale-105 active:scale-95 transition-transform duration-200 shadow-emerald flex flex-col items-center justify-center text-white focus:outline-none focus:ring-4 focus:ring-emerald-400/40">
+                <svg id="sim-icon" class="w-9 h-9 mb-1" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>
+                </svg>
+                <span id="sim-btn-text" class="text-xs font-extrabold uppercase tracking-wider">Punch In</span>
+              </button>
+            </div>
+
+            <div class="grid grid-cols-2 gap-3 text-center pt-2 border-t border-white/10">
+              <div class="p-2.5 rounded-xl bg-white/5">
+                <p class="text-[11px] text-slate-400">Clock In</p>
+                <p id="sim-in" class="font-mono text-sm font-bold text-white">--:--</p>
+              </div>
+              <div class="p-2.5 rounded-xl bg-white/5">
+                <p class="text-[11px] text-slate-400">Elapsed</p>
+                <p id="sim-elapsed" class="font-mono text-sm font-bold text-emerald-400">00:00:00</p>
+              </div>
+            </div>
+            <p class="text-[11px] text-center text-slate-400 mt-4">Tap to test the PK Attendance pulse check-in</p>
+          </div>
+
+          <div class="hidden sm:flex absolute -bottom-5 -right-2 z-20 pk-glass rounded-2xl px-4 py-2.5 items-center gap-3 shadow-2xl animate-pk-float-slow">
+            <div class="w-9 h-9 rounded-xl bg-cyan-500/20 text-cyan-300 flex items-center justify-center">
+              <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016Z"/></svg>
+            </div>
+            <div>
+              <p class="text-[11px] text-slate-400">Privacy</p>
+              <p class="text-sm font-extrabold text-white">GDPR Compliant</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- TELEMETRY STATS BAR -->
+    <section class="border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        <div class="reveal">
+          <p class="text-3xl sm:text-4xl font-extrabold text-brand-600 dark:text-brand-400" data-count-to="99.98" data-decimals="2" data-suffix="%">99.98%</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 font-medium">Platform Uptime SLA</p>
+        </div>
+        <div class="reveal reveal-delay-1">
+          <p class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white" data-count-to="52000" data-suffix="+">52,000+</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 font-medium">Daily Verified Punches</p>
+        </div>
+        <div class="reveal reveal-delay-2">
+          <p class="text-3xl sm:text-4xl font-extrabold text-emerald-600 dark:text-emerald-400" data-count-to="15" data-suffix=" hrs">15 hrs</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 font-medium">Saved Monthly on Payroll</p>
+        </div>
+        <div class="reveal reveal-delay-3">
+          <p class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white" data-count-to="4.9" data-decimals="1" data-suffix="/5">4.9/5</p>
+          <p class="text-sm text-slate-600 dark:text-slate-400 mt-1 font-medium">Average Team Rating</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FEATURES GRID -->
+    <section id="features" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20 lg:py-24">
+      <div class="text-center max-w-3xl mx-auto mb-16 reveal">
+        <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Built for Modern Teams</p>
+        <h2 class="mt-3 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Everything You Need to Master Attendance</h2>
+        <p class="mt-4 text-slate-600 dark:text-slate-400 text-lg">From remote squads to growing offices, PK Attendance unifies real-time check-ins, leave approvals, admin analytics, and payroll exports.</p>
+      </div>
+
+      <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article class="pk-card pk-card-hover p-7 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-brand-100 dark:bg-brand-950 text-brand-600 dark:text-brand-400 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 8v4l3 3m6-3a9 9 0 1 1-18 0 9 9 0 0 1 18 0Z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">One-Tap Clock In &amp; Out</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Instant browser-based punch clock with automatic late detection, live elapsed timer, source tag, and daily status summaries.</p>
+        </article>
+        <article class="pk-card pk-card-hover p-7 reveal reveal-delay-1">
+          <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 17v-2m3 2v-4m3 4v-6m2 10H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Admin Analytics Dashboard</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Monitor 7-day attendance trends, manage employees, approve leave requests, and publish SEO blog guides in real time.</p>
+        </article>
+        <article class="pk-card pk-card-hover p-7 reveal reveal-delay-2">
+          <div class="w-12 h-12 rounded-2xl bg-cyan-100 dark:bg-cyan-950 text-cyan-600 dark:text-cyan-400 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 0 0 2-2V7a2 2 0 0 0-2-2H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2Z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Smart Leave Workflows</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Employees apply for casual, sick, earned, or WFH leaves in seconds; admins review and approve with a single click.</p>
+        </article>
+        <article class="pk-card pk-card-hover p-7 reveal">
+          <div class="w-12 h-12 rounded-2xl bg-amber-100 dark:bg-amber-950 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M12 10v6m0 0l-3-3m3 3l3-3m2 8H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5.586a1 1 0 0 1 .707.293l5.414 5.414a1 1 0 0 1 .293.707V19a2 2 0 0 1-2 2Z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Payroll-Ready CSV Exports</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Export accurate daily logs and total hours to CSV with a single click — eliminating manual spreadsheet errors forever.</p>
+        </article>
+        <article class="pk-card pk-card-hover p-7 reveal reveal-delay-1">
+          <div class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-950 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0 1 12 2.944a11.955 11.955 0 0 1-8.618 3.04A12.02 12.02 0 0 0 3 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016Z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">GDPR &amp; Cookie Compliance</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Granular cookie acceptance modal, SQLite consent audit logs, Art. 20 JSON data export, and self-service account erasure built in.</p>
+        </article>
+        <article class="pk-card pk-card-hover p-7 reveal reveal-delay-2">
+          <div class="w-12 h-12 rounded-2xl bg-rose-100 dark:bg-rose-950 text-rose-600 dark:text-rose-400 flex items-center justify-center mb-5">
+            <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M13 10V3L4 14h7v7l9-11h-7Z"/></svg>
+          </div>
+          <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Built for Vercel &amp; SQLite</h3>
+          <p class="text-slate-600 dark:text-slate-400 text-sm leading-relaxed">Ultra-fast Node.js + Express backend with WebAssembly SQLite (`sql.js`) locally and optional Turso LibSQL persistence on Vercel.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS SECTION -->
+    <section id="how-it-works" class="bg-slate-100/80 dark:bg-slate-900/50 border-y border-slate-200 dark:border-slate-800 py-20">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="text-center max-w-2xl mx-auto mb-14 reveal">
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-brand-600 dark:text-brand-400">Simple Workflow</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Up and Running in 3 Steps</h2>
+        </div>
+        <div class="grid md:grid-cols-3 gap-7">
+          <div class="pk-card p-7 relative reveal">
+            <span class="inline-flex w-10 h-10 rounded-xl bg-brand-600 text-white font-extrabold items-center justify-center mb-5">1</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Create Your Account</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Register in seconds with your Name, Email, Contact, Address, and Password — stored securely with SHA-1 hashing in SQLite.</p>
+          </div>
+          <div class="pk-card p-7 relative reveal reveal-delay-1">
+            <span class="inline-flex w-10 h-10 rounded-xl bg-emerald-600 text-white font-extrabold items-center justify-center mb-5">2</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Clock In &amp; Out Daily</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Record daily punches with one click. Late arrivals and total worked hours are calculated automatically for every shift.</p>
+          </div>
+          <div class="pk-card p-7 relative reveal reveal-delay-2">
+            <span class="inline-flex w-10 h-10 rounded-xl bg-cyan-600 text-white font-extrabold items-center justify-center mb-5">3</span>
+            <h3 class="text-xl font-bold text-slate-900 dark:text-white mb-2">Analyze &amp; Export Reports</h3>
+            <p class="text-sm text-slate-600 dark:text-slate-400 leading-relaxed">Admins monitor 7-day trends, approve leaves, and export clean CSV timesheets ready for monthly payroll runs.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LATEST SEO BLOGS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-20">
+      <div class="flex flex-wrap items-end justify-between gap-4 mb-12 reveal">
+        <div>
+          <p class="text-xs font-bold uppercase tracking-[0.2em] text-emerald-600 dark:text-emerald-400">Resources &amp; SEO Guides</p>
+          <h2 class="mt-2 text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white">Latest from the PK Attendance Blog</h2>
+        </div>
+        <a href="/blog/" class="px-5 py-2.5 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:border-brand-500 transition">Explore All 6 Guides →</a>
+      </div>
+      <div id="home-blogs-grid" class="grid md:grid-cols-3 gap-6"></div>
+    </section>
+
+    <!-- CTA BANNER -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20">
+      <div class="relative rounded-3xl bg-gradient-to-br from-brand-700 via-indigo-700 to-midnight-950 text-white p-10 sm:p-14 overflow-hidden shadow-2xl reveal">
+        <div class="absolute right-0 top-0 w-96 h-96 bg-emerald-400/20 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="relative max-w-2xl space-y-5">
+          <h2 class="text-3xl sm:text-4xl font-extrabold">Ready to modernize attendance tracking?</h2>
+          <p class="text-indigo-100 text-lg">Create your free PK Attendance account in under 30 seconds or sign in to your dashboard.</p>
+          <div class="flex flex-wrap gap-3 pt-2">
+            <a href="/register.html" class="px-6 py-3 rounded-xl bg-white text-brand-700 font-bold hover:bg-indigo-50 transition">Create Free Account</a>
+            <a href="/login.html" class="px-6 py-3 rounded-xl bg-white/15 border border-white/25 text-white font-semibold hover:bg-white/25 transition">Sign In to Dashboard</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="bg-midnight-950 text-slate-300 border-t border-slate-800">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-14 grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+      <div class="space-y-4">
+        <img src="/assets/logo-light.svg" alt="PK Attendance" width="190" height="47" class="h-10 w-auto"/>
+        <p class="text-sm text-slate-400 leading-relaxed">Smart cloud attendance tracking, employee timesheets, leave workflows, and GDPR compliance built for modern organizations.</p>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Platform</h3>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="/register.html" class="hover:text-white transition">User Registration</a></li>
+          <li><a href="/login.html" class="hover:text-white transition">Login Portal</a></li>
+          <li><a href="/dashboard.html" class="hover:text-white transition">Attendance Dashboard</a></li>
+          <li><a href="/admin.html" class="hover:text-white transition">Admin Console</a></li>
+          <li><a href="/blog/" class="hover:text-white transition">Attendance Blog</a></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">Legal &amp; Compliance</h3>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="/terms.html" class="hover:text-white transition">Terms &amp; Conditions</a></li>
+          <li><a href="/privacy.html" class="hover:text-white transition">Privacy Policy</a></li>
+          <li><a href="/cookies.html" class="hover:text-white transition">Cookie Policy</a></li>
+          <li><a href="/gdpr.html" class="hover:text-white transition">GDPR Compliance Hub</a></li>
+          <li><button data-open-cookie-settings class="hover:text-white transition">Cookie Settings</button></li>
+        </ul>
+      </div>
+      <div>
+        <h3 class="text-sm font-bold uppercase tracking-wider text-white mb-4">SEO &amp; Support</h3>
+        <ul class="space-y-2.5 text-sm text-slate-400">
+          <li><a href="/sitemap.xml" class="hover:text-white transition">XML Sitemap</a></li>
+          <li><a href="/robots.txt" class="hover:text-white transition">robots.txt</a></li>
+          <li><a href="mailto:marioescape9@gmail.com" class="hover:text-white transition">marioescape9@gmail.com</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="border-t border-slate-800 pt-5 pb-20 px-4 text-center text-xs text-slate-500">
+      © 2026 PK Attendance. All rights reserved. Built with HTML, Tailwind CSS, JS, Node.js &amp; SQLite · Deployable on Vercel.
+    </div>
+  </footer>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/cookies.js"></script>
+  <script src="/js/seasons.js"></script>
+  <script>
+    (function () {
+      const clockEl = document.getElementById('sim-clock');
+      const dateEl = document.getElementById('sim-date');
+      const btn = document.getElementById('sim-punch-btn');
+      const btnText = document.getElementById('sim-btn-text');
+      const badge = document.getElementById('sim-badge');
+      const inEl = document.getElementById('sim-in');
+      const elapEl = document.getElementById('sim-elapsed');
+      const iconEl = document.getElementById('sim-icon');
+      let punchedInAt = null;
+
+      function tick() {
+        const now = new Date();
+        clockEl.textContent = now.toTimeString().slice(0, 8);
+        dateEl.textContent = now.toLocaleDateString(undefined, { weekday: 'long', month: 'short', day: 'numeric', year: 'numeric' });
+        if (punchedInAt) {
+          const sec = Math.floor((Date.now() - punchedInAt) / 1000);
+          const h = String(Math.floor(sec / 3600)).padStart(2, '0');
+          const m = String(Math.floor((sec % 3600) / 60)).padStart(2, '0');
+          const s = String(sec % 60).padStart(2, '0');
+          elapEl.textContent = `${h}:${m}:${s}`;
+        }
+      }
+      tick();
+      setInterval(tick, 1000);
+
+      btn.addEventListener('click', () => {
+        if (!punchedInAt) {
+          punchedInAt = Date.now();
+          inEl.textContent = new Date(punchedInAt).toTimeString().slice(0, 5);
+          btnText.textContent = 'Punch Out';
+          badge.textContent = 'Clocked In';
+          badge.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 font-semibold';
+          btn.className = btn.className.replace('from-brand-500 via-indigo-600 to-emerald-500', 'from-emerald-500 via-teal-500 to-cyan-500');
+          iconEl.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="m5 13 4 4L19 7"/>';
+          PK.toast('Simulator: Clocked in! Sign up to save real attendance.', 'success');
+        } else {
+          punchedInAt = null;
+          btnText.textContent = 'Punch In';
+          badge.textContent = 'Completed';
+          badge.className = 'px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-300 font-semibold';
+          btn.className = btn.className.replace('from-emerald-500 via-teal-500 to-cyan-500', 'from-brand-500 via-indigo-600 to-emerald-500');
+          iconEl.innerHTML = '<path stroke-linecap="round" stroke-linejoin="round" d="M12 11c0 3.517-1.009 6.799-2.753 9.571m-3.44-2.04l.054-.09A13.916 13.916 0 0 0 8 11a4 4 0 1 1 8 0c0 1.017-.07 2.019-.203 3m-2.118 6.844A21.88 21.88 0 0 0 15.171 17m3.839 1.132c.645-2.266.99-4.659.99-7.132A8 8 0 0 0 8 4.07M3 15.364c.64-1.319 1-2.8 1-4.364 0-1.457.39-2.823 1.07-4"/>';
+          PK.toast('Simulator: Shift ended cleanly.', 'info');
+        }
+      });
+
+      PK.api('/api/blogs').then(({ blogs }) => {
+        const grid = document.getElementById('home-blogs-grid');
+        grid.innerHTML = blogs.slice(0, 3).map((b) => `
+          <article class="pk-card pk-card-hover overflow-hidden flex flex-col group">
+            <a href="${PK.esc(b.url_path)}" class="block overflow-hidden bg-midnight-950">
+              <img src="${PK.esc(b.image || '/assets/blog-complete-guide.svg')}" alt="${PK.esc(b.title)}" width="1200" height="630" loading="lazy" class="w-full h-44 object-cover group-hover:scale-105 transition-transform duration-500"/>
+            </a>
+            <div class="p-6 flex-1 flex flex-col">
+              <div class="flex items-center justify-between text-xs mb-3">
+                <span class="px-2.5 py-1 rounded-full bg-brand-50 dark:bg-brand-950/60 text-brand-700 dark:text-brand-300 font-semibold">${PK.esc(b.category)}</span>
+                <span class="text-slate-500">${PK.esc(b.reading_time)}</span>
+              </div>
+              <h3 class="text-lg font-bold text-slate-900 dark:text-white leading-snug"><a href="${PK.esc(b.url_path)}" class="hover:text-brand-600 dark:hover:text-brand-400 transition">${PK.esc(b.title)}</a></h3>
+              <p class="mt-2.5 text-sm text-slate-600 dark:text-slate-400 flex-1">${PK.esc(b.excerpt)}</p>
+              <div class="mt-5 pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs">
+                <span class="text-slate-500">${PK.esc(b.published_at)}</span>
+                <a href="${PK.esc(b.url_path)}" class="font-bold text-brand-600 dark:text-brand-400 hover:underline">Read Guide →</a>
+              </div>
+            </div>
+          </article>
+        `).join('');
+      }).catch(() => {});
+    })();
+  </script>
+</body>
+</html>

@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Blog Article | PK Attendance</title>
+  <meta name="description" content="Read expert attendance tracking and workforce management articles from PK Attendance."/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body class="bg-slate-50 dark:bg-midnight-950 min-h-screen flex flex-col">
+  <div id="reading-progress"></div>
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-midnight-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <nav class="max-w-5xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/"><img src="/assets/logo.svg" alt="PK Attendance" width="175" height="43" class="h-9 w-auto dark:hidden"/><img src="/assets/logo-light.svg" alt="PK Attendance" width="175" height="43" class="h-9 w-auto hidden dark:block"/></a>
+      <a href="/blog/" class="text-sm font-semibold text-brand-600">← All Articles</a>
+    </nav>
+  </header>
+  <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-12 flex-1">
+    <article id="dyn-post" class="pk-card p-8 sm:p-12 pk-prose"><p>Loading article…</p></article>
+  </main>
+  <script src="/js/app.js"></script>
+  <script src="/js/cookies.js"></script>
+  <script src="/js/blog-media.js"></script>
+  <script>
+    const slug = new URLSearchParams(window.location.search).get('slug');
+    if (slug) {
+      PK.api('/api/blogs/' + encodeURIComponent(slug)).then(({ blog }) => {
+        document.title = blog.meta_title || blog.title;
+        const metaDesc = document.querySelector('meta[name="description"]');
+        if (metaDesc) metaDesc.setAttribute('content', blog.meta_description);
+        const imgSrc = blog.image || '/assets/blog-complete-guide.svg';
+        document.getElementById('dyn-post').innerHTML = `
+          <p class="text-xs font-bold uppercase tracking-widest text-brand-600 !mb-2">${PK.esc(blog.category)} · ${PK.esc(blog.published_at)} · ${PK.esc(blog.reading_time)}</p>
+          <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-6">${PK.esc(blog.title)}</h1>
+          <figure data-blog-figure tabindex="0" class="blog-hero-frame not-prose mb-8 bg-midnight-950">
+            <img src="${PK.esc(imgSrc)}" alt="${PK.esc(blog.title)}" width="1200" height="630" class="w-full h-auto block"/>
+            <span class="zoom-hint">⤢ Click to zoom</span>
+            <figcaption class="sr-only">${PK.esc(blog.title)}</figcaption>
+          </figure>
+          ${blog.content_html || `<p>${PK.esc(blog.excerpt)}</p>`}
+        `;
+        if (window.PKBlogMedia) window.PKBlogMedia.enhanceFigures();
+      }).catch(() => {
+        document.getElementById('dyn-post').innerHTML = '<h1>Article not found</h1><p><a href="/blog/">Return to Blog</a></p>';
+      });
+    }
+  </script>
+</body>
+</html>

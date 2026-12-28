@@ -1,0 +1,38 @@
+{
+  "name": "pk-attendance",
+  "version": "1.0.0",
+  "description": "PK Attendance — Smart Attendance Tracker & Workforce Time Management Web App",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node server.js",
+    "build:css": "tailwindcss -i ./src/input.css -o ./public/css/styles.css --minify",
+    "build": "npm run build:css",
+    "vercel-build": "npm run build:css"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  },
+  "keywords": [
+    "attendance-tracker",
+    "time-tracking",
+    "workforce-management",
+    "sqlite",
+    "nodejs",
+    "vercel",
+    "gdpr",
+    "seo"
+  ],
+  "author": "PK Attendance",
+  "license": "ISC",
+  "dependencies": {
+    "@libsql/client": "^0.14.0",
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^16.4.7",
+    "express": "^4.21.2",
+    "sql.js": "^1.12.0"
+  },
+  "devDependencies": {
+    "tailwindcss": "^3.4.17"
+  }
+}

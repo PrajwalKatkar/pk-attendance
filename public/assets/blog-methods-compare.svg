@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" fill="none" role="img" aria-label="Biometric vs NFC vs Web Attendance Systems Comparison">
+  <defs>
+    <linearGradient id="bg-g2" x1="0" y1="0" x2="1200" y2="630" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#0B1120"/><stop offset="0.55" stop-color="#172554"/><stop offset="1" stop-color="#0F172A"/>
+    </linearGradient>
+  </defs>
+  <rect width="1200" height="630" fill="url(#bg-g2)"/>
+  <g opacity="0.14" stroke="#38BDF8" stroke-width="1">
+    <path d="M0 157h1200M0 315h1200M0 472h1200M200 0v630M400 0v630M600 0v630M800 0v630M1000 0v630"/>
+  </g>
+  <text x="600" y="96" text-anchor="middle" font-family="Inter,sans-serif" font-size="16" font-weight="700" fill="#38BDF8" letter-spacing="0.18em">COMPARISON GUIDE · PK ATTENDANCE</text>
+  <text x="600" y="152" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="46" font-weight="800" fill="#FFFFFF">Biometric vs NFC vs Cloud Web</text>
+  <!-- Card 1: Biometric -->
+  <rect x="82" y="206" width="318" height="340" rx="26" fill="#0F172A" stroke="#6366F1" stroke-width="2.5"/>
+  <circle cx="241" cy="312" r="56" fill="#6366F1" fill-opacity="0.16" stroke="#818CF8" stroke-width="3"/>
+  <g stroke="#A5B4FC" stroke-width="3.2" stroke-linecap="round">
+    <path d="M218 314a23 23 0 0 1 46 0"/>
+    <path d="M226 314a15 15 0 0 1 30 0c0 10-3 18-8 24"/>
+    <path d="M234 314a7 7 0 0 1 14 0c0 12-4 20-8 26"/>
+  </g>
+  <text x="241" y="424" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">Biometric</text>
+  <text x="241" y="460" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" fill="#94A3B8">Highest ID Assurance</text>
+  <rect x="148" y="486" width="186" height="32" rx="16" fill="#6366F1" fill-opacity="0.22"/>
+  <text x="241" y="507" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#C7D2FE">Factories &amp; Shifts</text>
+  <!-- Card 2: NFC -->
+  <rect x="441" y="206" width="318" height="340" rx="26" fill="#0F172A" stroke="#06B6D4" stroke-width="2.5"/>
+  <circle cx="600" cy="312" r="56" fill="#06B6D4" fill-opacity="0.16" stroke="#22D3EE" stroke-width="3"/>
+  <rect x="572" y="290" width="56" height="44" rx="8" stroke="#67E8F9" stroke-width="3"/>
+  <path d="M610 302a10 10 0 0 1 0 20M600 306a5 5 0 0 1 0 12" stroke="#67E8F9" stroke-width="3" stroke-linecap="round"/>
+  <text x="600" y="424" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">NFC Badges</text>
+  <text x="600" y="460" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" fill="#94A3B8">Fast Tap &amp; Privacy Safe</text>
+  <rect x="507" y="486" width="186" height="32" rx="16" fill="#06B6D4" fill-opacity="0.22"/>
+  <text x="600" y="507" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#A5F3FC">Campuses &amp; Offices</text>
+  <!-- Card 3: Cloud Web -->
+  <rect x="800" y="206" width="318" height="340" rx="26" fill="#0F172A" stroke="#10B981" stroke-width="3"/>
+  <circle cx="959" cy="312" r="56" fill="#10B981" fill-opacity="0.2" stroke="#34D399" stroke-width="3.5"/>
+  <path d="M936 312l15 15 32-34" stroke="#34D399" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/>
+  <text x="959" y="424" text-anchor="middle" font-family="Plus Jakarta Sans,sans-serif" font-size="28" font-weight="800" fill="#FFFFFF">Cloud Web App</text>
+  <text x="959" y="460" text-anchor="middle" font-family="Inter,sans-serif" font-size="17" fill="#6EE7B7">Zero Hardware · Instant</text>
+  <rect x="866" y="486" width="186" height="32" rx="16" fill="#10B981" fill-opacity="0.24"/>
+  <text x="959" y="507" text-anchor="middle" font-family="Inter,sans-serif" font-size="13" font-weight="700" fill="#A7F3D0">Remote &amp; Hybrid</text>
+</svg>

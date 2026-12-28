@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>My Attendance Dashboard — PK Attendance</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body class="bg-slate-50 dark:bg-midnight-950 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-white/90 dark:bg-midnight-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <a href="/"><img src="/assets/logo.svg" alt="PK Attendance" width="180" height="44" class="h-9 w-auto dark:hidden"/><img src="/assets/logo-light.svg" alt="PK Attendance" width="180" height="44" class="h-9 w-auto hidden dark:block"/></a>
+      <div class="flex items-center gap-2 sm:gap-3">
+        <a href="/blog/" class="hidden sm:inline px-3 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600">Blog</a>
+        <a href="/gdpr.html" class="hidden sm:inline px-3 py-2 text-sm font-semibold text-slate-600 dark:text-slate-300 hover:text-brand-600">GDPR</a>
+        <button data-theme-toggle class="p-2 rounded-xl text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle theme"><span data-theme-icon></span></button>
+        <button onclick="PK.logout()" class="px-3.5 py-2 rounded-xl text-sm font-semibold bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 hover:text-rose-600 transition">Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 flex-1 space-y-8">
+    <!-- Top Greeting & Clock-In Hero -->
+    <div class="grid lg:grid-cols-12 gap-6 items-stretch">
+      <div class="lg:col-span-5 pk-card p-6 sm:p-7 bg-gradient-to-br from-midnight-950 via-slate-900 to-brand-950 text-white border-slate-800 flex flex-col justify-between relative overflow-hidden">
+        <div class="absolute inset-0 pk-hero-grid opacity-40 pointer-events-none"></div>
+        <div class="relative">
+          <p class="text-xs font-semibold uppercase tracking-widest text-emerald-300">Live Attendance Portal</p>
+          <h1 id="dash-name" class="mt-1 text-2xl sm:text-3xl font-extrabold">Hello!</h1>
+          <p id="dash-clock" class="mt-3 font-mono text-4xl font-bold tracking-wider">--:--:--</p>
+          <p id="dash-date" class="text-xs text-slate-400 mt-1"></p>
+        </div>
+        <div class="relative mt-6 flex flex-wrap gap-3 items-center">
+          <button id="btn-clock-in" class="flex-1 py-3 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-600 text-white font-bold shadow-emerald transition btn-shine">Clock In</button>
+          <button id="btn-clock-out" class="flex-1 py-3 px-4 rounded-xl bg-white/15 hover:bg-white/25 border border-white/20 text-white font-bold transition">Clock Out</button>
+        </div>
+        <p id="today-status-line" class="relative mt-4 text-xs text-slate-300">Checking today’s punch status…</p>
+      </div>
+
+      <div class="lg:col-span-7 grid sm:grid-cols-2 gap-4">
+        <div class="pk-card p-6 flex flex-col justify-between">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Attendance Rate</p>
+          <p id="kpi-rate" class="text-4xl font-extrabold text-brand-600 dark:text-brand-400 mt-2">--%</p>
+          <p class="text-xs text-slate-500 mt-2">Based on recent recorded days</p>
+        </div>
+        <div class="pk-card p-6 flex flex-col justify-between">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Total Hours Logged</p>
+          <p id="kpi-hours" class="text-4xl font-extrabold text-emerald-600 dark:text-emerald-400 mt-2">--h</p>
+          <p class="text-xs text-slate-500 mt-2">Ready for CSV payroll export</p>
+        </div>
+        <div class="pk-card p-6 flex flex-col justify-between">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Present Days</p>
+          <p id="kpi-present" class="text-4xl font-extrabold text-slate-900 dark:text-white mt-2">0</p>
+          <p id="kpi-late" class="text-xs text-amber-600 dark:text-amber-400 mt-2">0 late arrival(s)</p>
+        </div>
+        <div class="pk-card p-6 flex flex-col justify-between">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Quick Actions</p>
+          <div class="flex flex-wrap gap-2 mt-3">
+            <a href="/api/attendance/export-csv" class="px-3 py-2 rounded-lg bg-slate-900 dark:bg-slate-700 text-white text-xs font-semibold hover:opacity-90">Export CSV</a>
+            <button onclick="document.getElementById('leave-modal').classList.remove('hidden')" class="px-3 py-2 rounded-lg bg-brand-600 text-white text-xs font-semibold hover:bg-brand-700">Apply Leave</button>
+          </div>
+          <p class="text-xs text-slate-500 mt-2">Request time off or download sheets</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tabs -->
+    <div class="flex gap-2 border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+      <button data-tab="logs" class="tab-btn px-4 py-2.5 text-sm font-bold border-b-2 border-brand-600 text-brand-600">Attendance Logs</button>
+      <button data-tab="leaves" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500">Leave Requests</button>
+      <button data-tab="profile" class="tab-btn px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500">Profile &amp; GDPR Rights</button>
+    </div>
+
+    <section id="tab-logs" class="tab-panel pk-card overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="font-bold text-lg">Attendance History</h2>
+        <span class="text-xs text-slate-500">Last 60 records</span>
+      </div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left">
+          <thead class="bg-slate-50 dark:bg-slate-800/70 text-xs uppercase text-slate-500">
+            <tr><th class="px-6 py-3">Date</th><th class="px-6 py-3">Clock In</th><th class="px-6 py-3">Clock Out</th><th class="px-6 py-3">Hours</th><th class="px-6 py-3">Status</th><th class="px-6 py-3">Source</th></tr>
+          </thead>
+          <tbody id="logs-tbody" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section id="tab-leaves" class="tab-panel hidden pk-card overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800 flex items-center justify-between">
+        <h2 class="font-bold text-lg">My Leave Requests</h2>
+        <button onclick="document.getElementById('leave-modal').classList.remove('hidden')" class="px-3.5 py-2 rounded-xl bg-brand-600 text-white text-xs font-semibold">+ New Request</button>
+      </div>
+      <div id="leaves-list" class="p-6 space-y-3"></div>
+    </section>
+
+    <section id="tab-profile" class="tab-panel hidden grid lg:grid-cols-2 gap-6">
+      <div class="pk-card p-6">
+        <h2 class="font-bold text-lg mb-4">Profile Details</h2>
+        <form id="profile-form" class="space-y-3.5">
+          <div><label class="block text-xs font-semibold mb-1">Full Name</label><input name="name" required class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"/></div>
+          <div><label class="block text-xs font-semibold mb-1">Email (read-only)</label><input name="email" disabled class="w-full px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800/50 border border-slate-200 dark:border-slate-700 text-sm opacity-75"/></div>
+          <div><label class="block text-xs font-semibold mb-1">Contact</label><input name="contact" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"/></div>
+          <div><label class="block text-xs font-semibold mb-1">Address</label><textarea name="address" rows="2" class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></textarea></div>
+          <button type="submit" class="px-5 py-2.5 rounded-xl bg-brand-600 text-white text-sm font-semibold hover:bg-brand-700">Save Changes</button>
+        </form>
+      </div>
+      <div class="pk-card p-6 space-y-4">
+        <h2 class="font-bold text-lg">GDPR Privacy Controls</h2>
+        <p class="text-sm text-slate-600 dark:text-slate-400">Exercise your GDPR rights directly from your dashboard.</p>
+        <a href="/api/auth/export-data" class="block w-full text-center py-3 rounded-xl bg-slate-900 dark:bg-slate-700 text-white text-sm font-semibold hover:opacity-90">Download My Data (JSON · Art. 20)</a>
+        <button onclick="PKCookies.openSettings()" class="w-full py-3 rounded-xl border border-slate-300 dark:border-slate-700 text-sm font-semibold hover:border-brand-500">Manage Cookie Consent</button>
+        <button id="btn-delete-account" class="w-full py-3 rounded-xl bg-rose-50 dark:bg-rose-950/50 border border-rose-200 dark:border-rose-800 text-rose-700 dark:text-rose-300 text-sm font-semibold hover:bg-rose-100">Delete My Account &amp; Data (Art. 17)</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Leave Modal -->
+  <div id="leave-modal" class="hidden fixed inset-0 z-50 bg-slate-950/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white dark:bg-slate-900 rounded-2xl max-w-md w-full border border-slate-200 dark:border-slate-700 shadow-2xl p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-lg font-bold">Submit Leave Request</h3>
+        <button onclick="document.getElementById('leave-modal').classList.add('hidden')" class="p-1 text-slate-500">✕</button>
+      </div>
+      <form id="leave-form" class="space-y-3.5">
+        <div class="grid grid-cols-2 gap-3">
+          <div><label class="block text-xs font-semibold mb-1">Start Date</label><input name="start_date" type="date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"/></div>
+          <div><label class="block text-xs font-semibold mb-1">End Date</label><input name="end_date" type="date" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"/></div>
+        </div>
+        <div><label class="block text-xs font-semibold mb-1">Type</label><select name="leave_type" class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"><option>Casual</option><option>Sick</option><option>Earned</option><option>Remote WFH</option></select></div>
+        <div><label class="block text-xs font-semibold mb-1">Reason</label><textarea name="reason" rows="2" required class="w-full px-3 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></textarea></div>
+        <button type="submit" class="w-full py-2.5 rounded-xl bg-brand-600 text-white font-semibold text-sm">Submit Request</button>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/app.js"></script>
+  <script src="/js/cookies.js"></script>
+  <script>
+    (async function () {
+      const clockEl = document.getElementById('dash-clock');
+      const dateEl = document.getElementById('dash-date');
+      setInterval(() => {
+        const d = new Date();
+        clockEl.textContent = d.toTimeString().slice(0, 8);
+        dateEl.textContent = d.toLocaleDateString(undefined, { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' });
+      }, 1000);
+
+      let user;
+      try {
+        const me = await PK.api('/api/auth/me');
+        user = me.user;
+        PK.setCachedUser(user);
+      } catch {
+        window.location.href = '/login.html';
+        return;
+      }
+      document.getElementById('dash-name').textContent = `Welcome, ${user.name.split(' ')[0]}`;
+      const pf = document.getElementById('profile-form');
+      pf.name.value = user.name || '';
+      pf.email.value = user.email || '';
+      pf.contact.value = user.contact || '';
+      pf.address.value = user.address || '';
+
+      function badgeClass(status) {
+        if (status === 'Present' || status === 'Approved') return 'bg-emerald-100 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300';
+        if (status === 'Late' || status === 'Pending') return 'bg-amber-100 text-amber-700 dark:bg-amber-950/60 dark:text-amber-300';
+        return 'bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300';
+      }
+
+      async function loadDashboard() {
+        const data = await PK.api('/api/attendance/me');
+        document.getElementById('kpi-rate').textContent = data.summary.attendanceRate + '%';
+        document.getElementById('kpi-hours').textContent = data.summary.totalHours.toFixed(1) + 'h';
+        document.getElementById('kpi-present').textContent = data.summary.presentDays;
+        document.getElementById('kpi-late').textContent = `${data.summary.lateDays} late arrival(s)`;
+
+        const tr = data.todayRecord;
+        const line = document.getElementById('today-status-line');
+        const btnIn = document.getElementById('btn-clock-in');
+        const btnOut = document.getElementById('btn-clock-out');
+        if (!tr || !tr.clock_in) {
+          line.textContent = `Not clocked in yet for ${data.today}.`;
+          btnIn.disabled = false; btnIn.classList.remove('opacity-50');
+          btnOut.disabled = true; btnOut.classList.add('opacity-50');
+        } else if (!tr.clock_out) {
+          line.textContent = `Clocked in at ${tr.clock_in} (${tr.status}). Shift active!`;
+          btnIn.disabled = true; btnIn.classList.add('opacity-50');
+          btnOut.disabled = false; btnOut.classList.remove('opacity-50');
+        } else {
+          line.textContent = `Shift complete: ${tr.clock_in} → ${tr.clock_out} (${Number(tr.work_hours).toFixed(2)}h).`;
+          btnIn.disabled = true; btnIn.classList.add('opacity-50');
+          btnOut.disabled = true; btnOut.classList.add('opacity-50');
+        }
+
+        document.getElementById('logs-tbody').innerHTML = data.records.length
+          ? data.records.map((r) => `
+            <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40">
+              <td class="px-6 py-3.5 font-mono text-xs">${PK.esc(r.date)}</td>
+              <td class="px-6 py-3.5 font-mono text-xs">${PK.esc(r.clock_in || '—')}</td>
+              <td class="px-6 py-3.5 font-mono text-xs">${PK.esc(r.clock_out || '—')}</td>
+              <td class="px-6 py-3.5 font-semibold">${Number(r.work_hours || 0).toFixed(2)}h</td>
+              <td class="px-6 py-3.5"><span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass(r.status)}">${PK.esc(r.status)}</span></td>
+              <td class="px-6 py-3.5 text-xs text-slate-500">${PK.esc(r.location)}</td>
+            </tr>`).join('')
+          : '<tr><td colspan="6" class="px-6 py-8 text-center text-slate-500">No attendance logs yet. Click Clock In above!</td></tr>';
+
+        document.getElementById('leaves-list').innerHTML = data.leaves.length
+          ? data.leaves.map((l) => `
+            <div class="p-4 rounded-xl border border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+              <div><p class="font-bold text-sm">${PK.esc(l.leave_type)} Leave · <span class="font-mono text-xs">${PK.esc(l.start_date)} → ${PK.esc(l.end_date)}</span></p><p class="text-xs text-slate-500 mt-1">${PK.esc(l.reason)}</p></div>
+              <span class="px-2.5 py-1 rounded-full text-xs font-bold ${badgeClass(l.status)}">${PK.esc(l.status)}</span>
+            </div>`).join('')
+          : '<p class="text-sm text-slate-500">No leave requests submitted yet.</p>';
+      }
+
+      await loadDashboard();
+
+      document.getElementById('btn-clock-in').onclick = async () => {
+        try {
+          const r = await PK.api('/api/attendance/clock-in', { method: 'POST', body: JSON.stringify({ location: 'Web Portal' }) });
+          PK.toast(r.message, 'success');
+          loadDashboard();
+        } catch (err) { PK.toast(err.message, 'error'); }
+      };
+      document.getElementById('btn-clock-out').onclick = async () => {
+        try {
+          const r = await PK.api('/api/attendance/clock-out', { method: 'POST' });
+          PK.toast(r.message, 'success');
+          loadDashboard();
+        } catch (err) { PK.toast(err.message, 'error'); }
+      };
+      document.getElementById('leave-form').onsubmit = async (e) => {
+        e.preventDefault();
+        const f = e.target;
+        try {
+          const r = await PK.api('/api/leaves', { method: 'POST', body: JSON.stringify({ start_date: f.start_date.value, end_date: f.end_date.value, leave_type: f.leave_type.value, reason: f.reason.value }) });
+          PK.toast(r.message, 'success');
+          document.getElementById('leave-modal').classList.add('hidden');
+          f.reset();
+          loadDashboard();
+        } catch (err) { PK.toast(err.message, 'error'); }
+      };
+      pf.onsubmit = async (e) => {
+        e.preventDefault();
+        try {
+          const r = await PK.api('/api/auth/profile', { method: 'PUT', body: JSON.stringify({ name: pf.name.value, contact: pf.contact.value, address: pf.address.value }) });
+          PK.setCachedUser(r.user);
+          PK.toast('Profile saved!', 'success');
+        } catch (err) { PK.toast(err.message, 'error'); }
+      };
+      document.getElementById('btn-delete-account').onclick = async () => {
+        if (!confirm('Permanently delete your PK Attendance account and all records? This cannot be undone.')) return;
+        try {
+          await PK.api('/api/auth/account', { method: 'DELETE' });
+          PK.setToken(''); PK.setCachedUser(null);
+          window.location.href = '/';
+        } catch (err) { PK.toast(err.message, 'error'); }
+      };
+
+      document.querySelectorAll('.tab-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.tab-btn').forEach((b) => {
+            b.classList.remove('border-brand-600', 'text-brand-600');
+            b.classList.add('border-transparent', 'text-slate-500');
+          });
+          btn.classList.add('border-brand-600', 'text-brand-600');
+          btn.classList.remove('border-transparent', 'text-slate-500');
+          document.querySelectorAll('.tab-panel').forEach((p) => p.classList.add('hidden'));
+          document.getElementById('tab-' + btn.dataset.tab).classList.remove('hidden');
+        });
+      });
+    })();
+  </script>
+</body>
+</html>

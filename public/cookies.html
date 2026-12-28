@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Cookie Policy | PK Attendance</title>
+  <meta name="description" content="Understand how PK Attendance uses strictly necessary, analytics, preference, and marketing cookies and manage your cookie consent choices at any time."/>
+  <meta name="keywords" content="PK Attendance cookie policy, cookie consent acceptance, GDPR cookies"/>
+  <meta name="robots" content="index, follow"/>
+  <link rel="canonical" href="https://pk-attendance.vercel.app/cookies.html"/>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body class="bg-slate-50 dark:bg-midnight-950 min-h-screen flex flex-col">
+  <header class="bg-white/90 dark:bg-midnight-950/90 backdrop-blur border-b border-slate-200 dark:border-slate-800 sticky top-0 z-40">
+    <nav class="max-w-6xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
+      <a href="/"><img src="/assets/logo.svg" alt="PK Attendance" width="175" height="43" class="h-9 w-auto dark:hidden"/><img src="/assets/logo-light.svg" alt="PK Attendance" width="175" height="43" class="h-9 w-auto hidden dark:block"/></a>
+      <div class="flex items-center gap-4 text-sm font-semibold">
+        <a href="/" class="hover:text-brand-600">Home</a>
+        <a href="/terms.html" class="hover:text-brand-600">Terms</a>
+        <a href="/privacy.html" class="hover:text-brand-600">Privacy</a>
+        <a href="/gdpr.html" class="hover:text-brand-600">GDPR</a>
+        <button data-theme-toggle class="p-2 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800" aria-label="Toggle theme"><span data-theme-icon></span></button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-4xl w-full mx-auto px-4 sm:px-6 py-12 flex-1">
+    <article class="pk-card p-8 sm:p-12 pk-prose">
+      <p class="text-xs font-bold uppercase tracking-widest text-brand-600 !mb-2">Cookie Disclosure · Last Updated December 25, 2026</p>
+      <h1 class="text-3xl sm:text-4xl font-extrabold text-slate-900 dark:text-white mb-6">Cookie Policy</h1>
+      <p>This Cookie Policy explains how <strong>PK Attendance</strong> uses cookies and browser storage (<code>localStorage</code>) when you visit our site or sign in to your dashboard.</p>
+
+      <div class="not-prose my-6 p-5 rounded-2xl bg-brand-50 dark:bg-brand-950/40 border border-brand-200 dark:border-brand-800 flex flex-wrap items-center justify-between gap-4">
+        <div>
+          <p class="font-bold text-slate-900 dark:text-white">Update your cookie choices anytime</p>
+          <p class="text-xs text-slate-600 dark:text-slate-300 mt-0.5">Changes are saved locally and logged to our GDPR consent audit trail.</p>
+        </div>
+        <button data-open-cookie-settings class="px-5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-700 text-white text-sm font-semibold">Open Cookie Settings</button>
+      </div>
+
+      <h2>Cookies &amp; Storage We Use</h2>
+      <div class="overflow-x-auto">
+        <table>
+          <thead><tr><th>Name</th><th>Category</th><th>Purpose</th><th>Duration</th></tr></thead>
+          <tbody>
+            <tr><td><code>pk_session</code></td><td>Strictly Necessary</td><td>Signed HTTP-only session cookie keeping you securely logged in.</td><td>7 days</td></tr>
+            <tr><td><code>pk_cookie_consent_v1</code></td><td>Strictly Necessary</td><td>Stores your cookie acceptance / rejection preferences.</td><td>180 days</td></tr>
+            <tr><td><code>pk_theme</code></td><td>Functional Preferences</td><td>Remembers your chosen Light or Dark display mode.</td><td>Persistent</td></tr>
+            <tr><td><code>pk_visitor_id</code></td><td>Analytics (Opt-In)</td><td>Anonymized token used only to link consent audit log updates.</td><td>Persistent</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h2>How to Control Cookies</h2>
+      <p>You can accept all cookies, reject non-essential cookies, or customize individual categories using our interactive Cookie Consent Banner or the <strong>Cookie Settings</strong> link in every page footer. You can also clear cookies directly in your browser settings.</p>
+    </article>
+  </main>
+
+  <footer class="bg-midnight-950 text-slate-400 border-t border-slate-800 py-7 px-4 text-center text-xs">
+    © 2026 PK Attendance · <a href="/terms.html" class="hover:text-white">Terms</a> · <a href="/privacy.html" class="hover:text-white">Privacy</a> · <a href="/cookies.html" class="text-white">Cookies</a> · <a href="/gdpr.html" class="hover:text-white">GDPR</a> · <button data-open-cookie-settings class="underline hover:text-white">Cookie Settings</button>
+  </footer>
+  <script src="/js/app.js"></script>
+  <script src="/js/cookies.js"></script>
+</body>
+</html>

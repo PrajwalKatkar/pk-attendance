@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Admin Console — PK Attendance</title>
+  <meta name="robots" content="noindex, nofollow"/>
+  <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg"/>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@500;700&family=Plus+Jakarta+Sans:wght@700;800&display=swap" rel="stylesheet"/>
+  <link rel="stylesheet" href="/css/styles.css"/>
+</head>
+<body class="bg-slate-50 dark:bg-midnight-950 min-h-screen flex flex-col">
+  <header class="sticky top-0 z-40 bg-midnight-950 text-white border-b border-slate-800">
+    <nav class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <a href="/"><img src="/assets/logo-light.svg" alt="PK Attendance" width="175" height="43" class="h-9 w-auto"/></a>
+        <span class="hidden sm:inline px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-brand-600/30 border border-brand-400/40 text-brand-200">ADMIN</span>
+      </div>
+      <div class="flex items-center gap-3">
+        <a href="/" class="text-xs sm:text-sm text-slate-300 hover:text-white">Live Site</a>
+        <button data-theme-toggle class="p-2 rounded-xl text-slate-300 hover:bg-slate-800" aria-label="Toggle theme"><span data-theme-icon></span></button>
+        <button onclick="PK.logout()" class="px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold bg-rose-600/90 hover:bg-rose-600">Logout</button>
+      </div>
+    </nav>
+  </header>
+
+  <main class="max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-8 flex-1">
+    <div class="flex flex-wrap items-end justify-between gap-4">
+      <div>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">Admin Command Center</h1>
+        <p class="text-sm text-slate-500 mt-1">Manage users, daily attendance logs, leave approvals, SEO blogs &amp; GDPR consents.</p>
+      </div>
+      <span id="db-mode-badge" class="px-3 py-1 rounded-full text-xs font-mono bg-emerald-100 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 font-bold">SQLite</span>
+    </div>
+
+    <!-- KPI Row -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-4">
+      <div class="pk-card p-5"><p class="text-xs font-bold uppercase text-slate-500">Employees</p><p id="ak-users" class="text-3xl font-extrabold mt-1">0</p></div>
+      <div class="pk-card p-5"><p class="text-xs font-bold uppercase text-slate-500">Present Today</p><p id="ak-present" class="text-3xl font-extrabold text-emerald-600 mt-1">0</p><p id="ak-rate" class="text-xs text-slate-500"></p></div>
+      <div class="pk-card p-5"><p class="text-xs font-bold uppercase text-slate-500">Attendance Logs</p><p id="ak-logs" class="text-3xl font-extrabold text-brand-600 mt-1">0</p><p id="ak-leaves" class="text-xs text-amber-600"></p></div>
+      <div class="pk-card p-5"><p class="text-xs font-bold uppercase text-slate-500">SEO &amp; Compliance</p><p id="ak-blogs" class="text-3xl font-extrabold mt-1">0</p><p id="ak-consents" class="text-xs text-slate-500"></p></div>
+    </div>
+
+    <!-- 7-Day Trend Chart -->
+    <section class="pk-card p-6">
+      <div class="flex items-center justify-between mb-4">
+        <h2 class="font-bold text-lg">7-Day Workforce Attendance Trend</h2>
+        <div class="flex gap-4 text-xs text-slate-500">
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500"></span>Present</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-amber-400"></span>Late</span>
+          <span class="flex items-center gap-1.5"><span class="w-2.5 h-2.5 rounded-sm bg-slate-300 dark:bg-slate-600"></span>Leave/Absent</span>
+        </div>
+      </div>
+      <div id="admin-chart" class="w-full h-48 flex items-end justify-between gap-2 sm:gap-5 px-2 pt-4"></div>
+    </section>
+
+    <!-- Nav Tabs -->
+    <div class="flex gap-1.5 border-b border-slate-200 dark:border-slate-800 overflow-x-auto">
+      <button data-tab="attendance" class="atab px-4 py-2.5 text-sm font-bold border-b-2 border-brand-600 text-brand-600 whitespace-nowrap">Attendance &amp; Leaves</button>
+      <button data-tab="users" class="atab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">Users</button>
+      <button data-tab="blogs" class="atab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">SEO Blogs</button>
+      <button data-tab="compliance" class="atab px-4 py-2.5 text-sm font-semibold border-b-2 border-transparent text-slate-500 whitespace-nowrap">GDPR &amp; Consents</button>
+    </div>
+
+    <section id="atab-attendance" class="apanel space-y-6">
+      <div class="pk-card overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800"><h3 class="font-bold">Leave Requests</h3></div>
+        <div id="adm-leaves" class="p-6 space-y-3"></div>
+      </div>
+      <div class="pk-card overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800"><h3 class="font-bold">Recent Attendance Logs</h3></div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-sm text-left"><thead class="bg-slate-50 dark:bg-slate-800 text-xs uppercase text-slate-500"><tr><th class="px-5 py-3">Date</th><th class="px-5 py-3">Employee</th><th class="px-5 py-3">In / Out</th><th class="px-5 py-3">Hours</th><th class="px-5 py-3">Status</th></tr></thead><tbody id="adm-att-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody></table>
+        </div>
+      </div>
+    </section>
+
+    <section id="atab-users" class="apanel hidden pk-card overflow-hidden">
+      <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800"><h3 class="font-bold">Registered Users</h3></div>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left"><thead class="bg-slate-50 dark:bg-slate-800 text-xs uppercase text-slate-500"><tr><th class="px-5 py-3">Name</th><th class="px-5 py-3">Email</th><th class="px-5 py-3">Contact</th><th class="px-5 py-3">Address</th><th class="px-5 py-3">Role</th><th class="px-5 py-3">Action</th></tr></thead><tbody id="adm-users-body" class="divide-y divide-slate-100 dark:divide-slate-800"></tbody></table>
+      </div>
+    </section>
+
+    <section id="atab-blogs" class="apanel hidden space-y-6">
+      <div class="pk-card p-6">
+        <h3 class="font-bold mb-4">Publish New SEO Blog (auto-added to /sitemap.xml)</h3>
+        <form id="adm-blog-form" class="grid sm:grid-cols-2 gap-3.5">
+          <input name="title" required placeholder="Blog Post Title (H1)" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"/>
+          <input name="category" placeholder="Category (e.g. Guides)" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"/>
+          <input name="meta_title" placeholder="SEO Meta Title" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"/>
+          <input name="meta_keywords" placeholder="Meta Keywords (comma separated)" class="px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"/>
+          <textarea name="meta_description" required rows="2" placeholder="Meta Description (150-160 chars)" class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm"></textarea>
+          <textarea name="content_html" required rows="4" placeholder="Article HTML content (e.g. <p>...</p>)" class="sm:col-span-2 px-3.5 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-sm font-mono"></textarea>
+          <button type="submit" class="sm:col-span-2 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-semibold text-sm">Publish SEO Article</button>
+        </form>
+      </div>
+      <div id="adm-blogs-list" class="grid md:grid-cols-2 gap-4"></div>
+    </section>
+
+    <section id="atab-compliance" class="apanel hidden grid lg:grid-cols-2 gap-6">
+      <div class="pk-card overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800"><h3 class="font-bold">Cookie Consent Audit Log</h3></div>
+        <div id="adm-consents" class="p-5 space-y-2 max-h-96 overflow-y-auto text-xs"></div>
+      </div>
+      <div class="pk-card overflow-hidden">
+        <div class="px-6 py-4 border-b border-slate-200 dark:border-slate-800"><h3 class="font-bold">GDPR Data Subject Requests</h3></div>
+        <div id="adm-gdpr" class="p-5 space-y-3 max-h-96 overflow-y-auto text-xs"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="/js/app.js"></script>
+  <script>
+    (async function () {
+      try {
+        const me = await PK.api('/api/auth/me');
+        if (me.user.role !== 'admin') throw new Error('Admin only');
+        PK.setCachedUser(me.user);
+      } catch {
+        PK.toast('Please sign in with admin credentials.', 'error');
+        setTimeout(() => (window.location.href = '/login.html'), 600);
+        return;
+      }
+
+      async function loadAll() {
+        const [ov, att, lv, usr, blg, cmp] = await Promise.all([
+          PK.api('/api/admin/overview'),
+          PK.api('/api/admin/attendance'),
+          PK.api('/api/admin/leaves'),
+          PK.api('/api/admin/users'),
+          PK.api('/api/admin/blogs'),
+          PK.api('/api/admin/compliance')
+        ]);
+
+        document.getElementById('db-mode-badge').textContent = 'DB: ' + ov.dbMode;
+        document.getElementById('ak-users').textContent = ov.kpis.totalUsers;
+        document.getElementById('ak-present').textContent = ov.kpis.presentToday;
+        document.getElementById('ak-rate').textContent = `${ov.kpis.attendanceRate}% rate today`;
+        document.getElementById('ak-logs').textContent = ov.kpis.totalLogs;
+        document.getElementById('ak-leaves').textContent = `${ov.kpis.pendingLeaves} pending leave(s)`;
+        document.getElementById('ak-blogs').textContent = ov.kpis.blogsCount + ' Blogs';
+        document.getElementById('ak-consents').textContent = `${ov.kpis.consentLogsCount} cookie consents`;
+
+        const maxVal = Math.max(1, ...ov.trend.map((d) => d.present + d.late + d.other));
+        document.getElementById('admin-chart').innerHTML = ov.trend.map((d) => {
+          const pH = Math.round((d.present / maxVal) * 130);
+          const lH = Math.round((d.late / maxVal) * 130);
+          const oH = Math.round((d.other / maxVal) * 130);
+          return `<div class="flex-1 flex flex-col items-center gap-1.5 h-full justify-end">
+            <div class="w-full max-w-[44px] flex flex-col-reverse gap-0.5 rounded-lg overflow-hidden">
+              <div style="height:${pH}px" class="bg-emerald-500 transition-all" title="Present: ${d.present}"></div>
+              <div style="height:${lH}px" class="bg-amber-400 transition-all" title="Late: ${d.late}"></div>
+              <div style="height:${oH}px" class="bg-slate-300 dark:bg-slate-600 transition-all" title="Leave/Absent: ${d.other}"></div>
+            </div>
+            <span class="text-[11px] font-mono text-slate-500">${PK.esc(d.label)}</span>
+          </div>`;
+        }).join('');
+
+        document.getElementById('adm-leaves').innerHTML = lv.leaves.length
+          ? lv.leaves.map((l) => `<div class="flex flex-wrap items-center justify-between gap-3 p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/60">
+              <div><p class="font-semibold text-sm">${PK.esc(l.user_name)} · ${PK.esc(l.leave_type)} (${PK.esc(l.start_date)} → ${PK.esc(l.end_date)})</p><p class="text-xs text-slate-500">${PK.esc(l.reason)}</p></div>
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold mr-1">${PK.esc(l.status)}</span>
+                ${l.status === 'Pending' ? `<button onclick="updLeave(${l.id},'Approved')" class="px-3 py-1 rounded-lg bg-emerald-600 text-white text-xs font-semibold">Approve</button><button onclick="updLeave(${l.id},'Rejected')" class="px-3 py-1 rounded-lg bg-rose-600 text-white text-xs font-semibold">Reject</button>` : ''}
+              </div></div>`).join('')
+          : '<p class="text-sm text-slate-500">No leave requests yet.</p>';
+
+        document.getElementById('adm-att-body').innerHTML = att.records.slice(0, 30).map((r) => `
+          <tr><td class="px-5 py-3 font-mono text-xs">${PK.esc(r.date)}</td><td class="px-5 py-3 font-medium">${PK.esc(r.user_name)}</td><td class="px-5 py-3 font-mono text-xs">${PK.esc(r.clock_in || '—')} / ${PK.esc(r.clock_out || '—')}</td><td class="px-5 py-3">${Number(r.work_hours || 0).toFixed(2)}h</td><td class="px-5 py-3 font-semibold text-xs">${PK.esc(r.status)}</td></tr>
+        `).join('');
+
+        document.getElementById('adm-users-body').innerHTML = usr.users.map((u) => `
+          <tr><td class="px-5 py-3 font-semibold">${PK.esc(u.name)}</td><td class="px-5 py-3 text-xs">${PK.esc(u.email)}</td><td class="px-5 py-3 text-xs">${PK.esc(u.contact)}</td><td class="px-5 py-3 text-xs text-slate-500">${PK.esc(u.address)}</td><td class="px-5 py-3"><span class="px-2 py-0.5 rounded-full text-[11px] font-bold ${u.role === 'admin' ? 'bg-brand-100 text-brand-700' : 'bg-slate-100 dark:bg-slate-800'}">${PK.esc(u.role)}</span></td><td class="px-5 py-3">${u.role === 'admin' ? '<span class="text-xs text-slate-400">Protected</span>' : `<button onclick="delUser(${u.id})" class="text-xs text-rose-600 font-semibold hover:underline">Delete</button>`}</td></tr>
+        `).join('');
+
+        document.getElementById('adm-blogs-list').innerHTML = blg.blogs.map((b) => `
+          <div class="pk-card p-5"><p class="text-xs font-bold text-brand-600">${PK.esc(b.category)} · ${PK.esc(b.published_at)}</p><h4 class="font-bold mt-1"><a href="${PK.esc(b.url_path)}" class="hover:underline">${PK.esc(b.title)}</a></h4><p class="text-xs text-slate-500 mt-1.5 line-clamp-2">${PK.esc(b.meta_description)}</p></div>
+        `).join('');
+
+        document.getElementById('adm-consents').innerHTML = cmp.consents.length
+          ? cmp.consents.map((c) => `<div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 flex justify-between gap-2"><span><strong>${PK.esc(c.action)}</strong> · A:${c.analytics} P:${c.preferences} M:${c.marketing}</span><span class="text-slate-500">${PK.esc(c.created_at)}</span></div>`).join('')
+          : '<p class="text-slate-500">No cookie consent records logged yet.</p>';
+
+        document.getElementById('adm-gdpr').innerHTML = cmp.requests.length
+          ? cmp.requests.map((r) => `<div class="p-3 rounded-lg bg-slate-50 dark:bg-slate-800/60 space-y-1"><div class="flex justify-between"><strong>${PK.esc(r.name)} (${PK.esc(r.request_type)})</strong><span class="font-bold text-brand-600">${PK.esc(r.status)}</span></div><p class="text-slate-500">${PK.esc(r.email)} · ${PK.esc(r.details)}</p></div>`).join('')
+          : '<p class="text-slate-500">No GDPR requests received yet.</p>';
+      }
+
+      window.updLeave = async (id, status) => { await PK.api(`/api/admin/leaves/${id}`, { method: 'PATCH', body: JSON.stringify({ status }) }); PK.toast(`Leave ${status}`, 'success'); loadAll(); };
+      window.delUser = async (id) => { if (!confirm('Delete user?')) return; await PK.api(`/api/admin/users/${id}`, { method: 'DELETE' }); PK.toast('User removed', 'info'); loadAll(); };
+
+      document.getElementById('adm-blog-form').onsubmit = async (e) => {
+        e.preventDefault(); const f = e.target;
+        try {
+          await PK.api('/api/admin/blogs', { method: 'POST', body: JSON.stringify({ title: f.title.value, category: f.category.value, meta_title: f.meta_title.value, meta_keywords: f.meta_keywords.value, meta_description: f.meta_description.value, content_html: f.content_html.value }) });
+          PK.toast('SEO Blog published & added to sitemap.xml!', 'success'); f.reset(); loadAll();
+        } catch (err) { PK.toast(err.message, 'error'); }
+      };
+
+      document.querySelectorAll('.atab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          document.querySelectorAll('.atab').forEach((b) => { b.classList.remove('border-brand-600', 'text-brand-600'); b.classList.add('border-transparent', 'text-slate-500'); });
+          btn.classList.add('border-brand-600', 'text-brand-600'); btn.classList.remove('border-transparent', 'text-slate-500');
+          document.querySelectorAll('.apanel').forEach((p) => p.classList.add('hidden'));
+          document.getElementById('atab-' + btn.dataset.tab).classList.remove('hidden');
+        });
+      });
+
+      await loadAll();
+    })();
+  </script>
+</body>
+</html>
